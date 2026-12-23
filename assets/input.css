@@ -1,29 +1,33 @@
 @import 'tailwindcss';
 @source '../';
 
-.main-container {
-  @apply grid h-dvh grid-cols-4 grid-rows-6 gap-4 bg-black;
+.parent-container {
+  @apply @container/card-qparentcontainer;
 
-  .top-container {
-    @apply col-span-full col-start-1 row-start-1 row-end-3 w-full border border-white;
+  .main-container {
+    @apply grid h-dvh grid-cols-4 grid-rows-6 gap-2 bg-black;
+
+    .top-container {
+      @apply col-span-full col-start-1 row-start-1 row-end-3 w-full border border-white;
+    }
+
+    .left-container {
+      @apply col-start-1 col-end-2 row-span-full row-start-3 border border-white @max-[900px]/card-qparentcontainer:col-end-3;
+    }
+
+    .right-container {
+      @apply col-span-full col-start-2 row-span-full row-start-3 border border-white @max-[900px]/card-qparentcontainer:col-start-3;
+    }
   }
+}
 
-  .left-container {
-    @apply col-start-1 col-end-2 row-span-full row-start-3 border border-white;
-  }
+.card-container {
+  @apply @container/card-qcontainer h-full;
+  .post-cards {
+    @apply grid h-full gap-2 @max-[500px]/card-qcontainer:grid-cols-1 @[500px]/card-qcontainer:grid-cols-2 @[1500px]/card-qcontainer:grid-cols-4;
 
-  .right-container {
-    @apply col-span-full col-start-2 row-span-full row-start-3 border border-white;
-  }
-
-  .card-container {
-    @apply h-full;
-    .post-cards {
-      @apply grid h-full grid-cols-4 gap-2;
-
-      .card {
-        @apply h-full w-full bg-[#333] text-white;
-      }
+    .card {
+      @apply grid h-full w-full place-items-center bg-[#333] text-white @max-[500px]/card-qcontainer:bg-red-500 @[500px]/card-qcontainer:bg-purple-500 @[1500px]/card-qcontainer:bg-blue-500;
     }
   }
 }

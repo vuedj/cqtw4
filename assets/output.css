@@ -8,6 +8,9 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-purple-500: oklch(62.7% 0.265 303.9);
     --color-black: #000;
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -164,53 +167,84 @@
   }
 }
 @layer utilities;
-.main-container {
-  display: grid;
-  height: 100dvh;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(6, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 4);
-  background-color: var(--color-black);
-  .top-container {
-    grid-column: 1 / -1;
-    grid-column-start: 1;
-    grid-row-start: 1;
-    grid-row-end: 3;
-    width: 100%;
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-    border-color: var(--color-white);
+.parent-container {
+  container-type: inline-size;
+  container-name: card-qparentcontainer;
+  .main-container {
+    display: grid;
+    height: 100dvh;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 2);
+    background-color: var(--color-black);
+    .top-container {
+      grid-column: 1 / -1;
+      grid-column-start: 1;
+      grid-row-start: 1;
+      grid-row-end: 3;
+      width: 100%;
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+      border-color: var(--color-white);
+    }
+    .left-container {
+      grid-column-start: 1;
+      grid-column-end: 2;
+      grid-row: 1 / -1;
+      grid-row-start: 3;
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+      border-color: var(--color-white);
+      @container card-qparentcontainer (width < 900px) {
+        grid-column-end: 3;
+      }
+    }
+    .right-container {
+      grid-column: 1 / -1;
+      grid-column-start: 2;
+      grid-row: 1 / -1;
+      grid-row-start: 3;
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+      border-color: var(--color-white);
+      @container card-qparentcontainer (width < 900px) {
+        grid-column-start: 3;
+      }
+    }
   }
-  .left-container {
-    grid-column-start: 1;
-    grid-column-end: 2;
-    grid-row: 1 / -1;
-    grid-row-start: 3;
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-    border-color: var(--color-white);
-  }
-  .right-container {
-    grid-column: 1 / -1;
-    grid-column-start: 2;
-    grid-row: 1 / -1;
-    grid-row-start: 3;
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-    border-color: var(--color-white);
-  }
-  .card-container {
+}
+.card-container {
+  container-type: inline-size;
+  container-name: card-qcontainer;
+  height: 100%;
+  .post-cards {
+    display: grid;
     height: 100%;
-    .post-cards {
+    gap: calc(var(--spacing) * 2);
+    @container card-qcontainer (width < 500px) {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+    @container card-qcontainer (width >= 500px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @container card-qcontainer (width >= 1500px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .card {
       display: grid;
       height: 100%;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: calc(var(--spacing) * 2);
-      .card {
-        height: 100%;
-        width: 100%;
-        background-color: #333;
-        color: var(--color-white);
+      width: 100%;
+      place-items: center;
+      background-color: #333;
+      color: var(--color-white);
+      @container card-qcontainer (width < 500px) {
+        background-color: var(--color-red-500);
+      }
+      @container card-qcontainer (width >= 500px) {
+        background-color: var(--color-purple-500);
+      }
+      @container card-qcontainer (width >= 1500px) {
+        background-color: var(--color-blue-500);
       }
     }
   }
