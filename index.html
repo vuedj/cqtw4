@@ -13,9 +13,9 @@
     />
   </head>
   <body>
-    <section class="parent-container">
-      <section class="main-container">
-        <section class="top-container">
+    <section class="@container/card-qparentcontainer">
+      <section class="grid h-dvh grid-cols-4 grid-rows-6 gap-2 bg-black">
+        <section class="col-span-full col-start-1 row-start-1 row-end-3 w-full border border-white">
           <div class="card-container">
             <div class="post-cards">
               <div class="card">Card 1</div>
@@ -25,7 +25,9 @@
             </div>
           </div>
         </section>
-        <section class="left-container">
+        <section
+          class="col-start-1 col-end-2 row-span-full row-start-3 border border-white @max-[900px]/card-qparentcontainer:col-end-3"
+        >
           <div class="card-container">
             <div class="post-cards">
               <div class="card">Card 1</div>
@@ -35,7 +37,9 @@
             </div>
           </div>
         </section>
-        <section class="right-container">
+        <section
+          class="col-span-full col-start-2 row-span-full row-start-3 border border-white @max-[900px]/card-qparentcontainer:col-start-3"
+        >
           <div class="card-container">
             <div class="post-cards">
               <div class="card">Card 1</div>

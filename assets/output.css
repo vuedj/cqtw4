@@ -166,50 +166,69 @@
     display: none !important;
   }
 }
-@layer utilities;
-.parent-container {
-  container-type: inline-size;
-  container-name: card-qparentcontainer;
-  .main-container {
+@layer utilities {
+  .\@container\/card-qparentcontainer {
+    container-type: inline-size;
+    container-name: card-qparentcontainer;
+  }
+  .col-span-full {
+    grid-column: 1 / -1;
+  }
+  .col-start-1 {
+    grid-column-start: 1;
+  }
+  .col-start-2 {
+    grid-column-start: 2;
+  }
+  .col-end-2 {
+    grid-column-end: 2;
+  }
+  .row-span-full {
+    grid-row: 1 / -1;
+  }
+  .row-start-1 {
+    grid-row-start: 1;
+  }
+  .row-start-3 {
+    grid-row-start: 3;
+  }
+  .row-end-3 {
+    grid-row-end: 3;
+  }
+  .grid {
     display: grid;
+  }
+  .h-dvh {
     height: 100dvh;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid-rows-6 {
     grid-template-rows: repeat(6, minmax(0, 1fr));
+  }
+  .gap-2 {
     gap: calc(var(--spacing) * 2);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-white {
+    border-color: var(--color-white);
+  }
+  .bg-black {
     background-color: var(--color-black);
-    .top-container {
-      grid-column: 1 / -1;
-      grid-column-start: 1;
-      grid-row-start: 1;
-      grid-row-end: 3;
-      width: 100%;
-      border-style: var(--tw-border-style);
-      border-width: 1px;
-      border-color: var(--color-white);
+  }
+  @container card-qparentcontainer (width < 900px) {
+    .\@max-\[900px\]\/card-qparentcontainer\:col-start-3 {
+      grid-column-start: 3;
     }
-    .left-container {
-      grid-column-start: 1;
-      grid-column-end: 2;
-      grid-row: 1 / -1;
-      grid-row-start: 3;
-      border-style: var(--tw-border-style);
-      border-width: 1px;
-      border-color: var(--color-white);
-      @container card-qparentcontainer (width < 900px) {
-        grid-column-end: 3;
-      }
-    }
-    .right-container {
-      grid-column: 1 / -1;
-      grid-column-start: 2;
-      grid-row: 1 / -1;
-      grid-row-start: 3;
-      border-style: var(--tw-border-style);
-      border-width: 1px;
-      border-color: var(--color-white);
-      @container card-qparentcontainer (width < 900px) {
-        grid-column-start: 3;
-      }
+    .\@max-\[900px\]\/card-qparentcontainer\:col-end-3 {
+      grid-column-end: 3;
     }
   }
 }
