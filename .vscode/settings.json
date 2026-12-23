@@ -1,0 +1,20 @@
+{
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.fixAll": "explicit"
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "tailwindCSS.experimental.classRegex": [
+    ["class\\s*=\\s*\"([^\"]*)\"", "[\"']([^\"']*)[\"']"],
+    ["className\\s*=\\s*\"([^\"]*)\"", "[\"']([^\"']*)[\"']"],
+    ["cn\\(([^)]*)\\)", "[\"']([^\"']*)[\"']"]
+  ],
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+  "tailwind-fold.autoFold": false
+}

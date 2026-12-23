@@ -1,0 +1,24 @@
+{
+  "name": "tw4starter",
+  "version": "1.0.0",
+  "description": "Tailwind CSS v4 Starter",
+  "keywords": [],
+  "type": "module",
+  "scripts": {
+    "css": "tailwindcss -i ./assets/input.css -o ./assets/output.css --watch",
+    "serve": "live-server --port=3000",
+    "lint": "htmlhint ./index.html",
+    "format": "prettier --write ./index.html",
+    "dev": "pnpm lint & pnpm format & pnpm css & pnpm serve"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "htmlhint": "^1.9.2",
+    "live-server": "^1.2.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}
