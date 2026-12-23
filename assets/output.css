@@ -240,6 +240,7 @@
     display: grid;
     height: 100%;
     gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 2);
     @container card-qcontainer (width < 500px) {
       grid-template-columns: repeat(1, minmax(0, 1fr));
     }
